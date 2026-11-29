@@ -6,6 +6,7 @@ import { CellView, Icon } from "@/components/Cells";
 import { COLUMNS, EMOJI, GAMES, type Cell, type Hissatsu, compare, desc, fold, label, searchText, t, mask, dailyIndex, today, shareDaily } from "@/lib/data";
 import { useData, useLang } from "@/lib/useData";
 import Confetti from "@/components/Confetti";
+import Help from "@/components/Help";
 
 const REVEAL_AFTER = 5; // révéler une catégorie au hasard
 const DESC_AFTER = 7; // dévoiler la description
@@ -35,7 +36,6 @@ export default function Game() {
   const [guesses, setGuesses] = useState<Hissatsu[]>([]);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
-  const [open, setOpen] = useState(false); // liste déroulante visible
   const [games, setGames] = useState<string[]>(GAMES); // mode infini : jeux inclus dans le tirage
   const [gamesOpen, setGamesOpen] = useState(false);
   const [animeOnly, setAnimeOnly] = useState(false); // exclure les techniques exclusives aux jeux
@@ -100,7 +100,6 @@ export default function Game() {
     setGuesses(next);
     setAnimating(h.name);
     setQuery("");
-    setOpen(false);
     if (mode !== "endless") localStorage.setItem(`daily:${mode}:${today()}`, JSON.stringify(next.map((x) => x.name)));
   }
 
@@ -160,6 +159,7 @@ export default function Game() {
       <main>
         <section className="panel">
           <div className="hint-row">
+            <Help lang={lang} game="dle" />
             <p className="hint">
               {done ? "" : showHint ? <em>{mask(desc(target, lang), target)}</em> : `${misses} ${t(lang, misses > 1 ? "tries" : "try")}`}
             </p>
@@ -227,8 +227,6 @@ export default function Game() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setOpen(true)}
-                onBlur={() => setTimeout(() => setOpen(false), 150)} // laisse le temps au clic sur une suggestion
                 placeholder={t(lang, "search")}
                 autoComplete="off"
               />
@@ -236,7 +234,7 @@ export default function Game() {
             </form>
           )}
 
-          <ul className="suggestions" hidden={!open || done || !matches.length}>
+          <ul className="suggestions" hidden={done || !matches.length}>
             {matches.map((h) => (
               <li key={h.name}>
                 <button type="button" onClick={() => play(h)}>

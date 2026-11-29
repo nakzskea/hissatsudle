@@ -6,6 +6,7 @@ import { Crit } from "@/components/Cells";
 import Confetti from "@/components/Confetti";
 import { type Grid, type Hissatsu, critTest, dailyIndex, fold, label, shareGrid, t, today } from "@/lib/data";
 import { useData, useLang } from "@/lib/useData";
+import Help from "@/components/Help";
 
 const TRIES = 10;
 
@@ -109,9 +110,12 @@ export default function Grille() {
       />
 
       <main>
-        <div className="grid-score">
-          <p>{Math.max(0, TRIES - tries)} {t(lang, "triesLeft")}</p>
-          <p>{filled}/9</p>
+        <div className="score-row">
+          <div className="grid-score">
+            <p>{Math.max(0, TRIES - tries)} {t(lang, "triesLeft")}</p>
+            <p>{filled}/9</p>
+          </div>
+          <Help lang={lang} game="doku" />
         </div>
 
         <div className="grid3">
