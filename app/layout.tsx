@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 import localFont from "next/font/local";
 import type { Viewport } from "next";
+import { SITE } from "@/lib/data";
 
 const title = localFont({
   src: "./fonts/astral-jitter-complet.woff2",
@@ -10,9 +11,23 @@ const title = localFont({
   display: "swap",
 });
 
+
 export const metadata: Metadata = {
-  title: "HissatsuDle",
-  description: "Devine la technique d'Inazuma Eleven du jour.",
+  metadataBase: new URL(SITE),
+  title: { default: "HissatsuDle", template: "%s | HissatsuDle" },
+  description:
+    "Devine chaque jour une technique spéciale d'Inazuma Eleven. Modes daily, anime, infini, et la grille HissatsuDoku. 879 hissatsu des 7 jeux.",
+  keywords: ["Inazuma Eleven", "hissatsu", "wordle", "jeu quotidien", "HissatsuDle", "HissatsuDoku"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "HissatsuDle",
+    title: "HissatsuDle",
+    description: "Devine la technique spéciale d'Inazuma Eleven du jour.",
+    url: SITE,
+    images: ["/og.png"],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   appleWebApp: { capable: true, title: "HissatsuDle", statusBarStyle: "black-translucent" },
 };
 
