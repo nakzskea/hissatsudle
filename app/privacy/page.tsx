@@ -19,6 +19,7 @@ export default function Page() {
             <p>
               Si vous avez des questions sur la confidentialité, n&apos;hésitez pas à me contacter par mail : <a href="mailto:mremy.dev@gmail.com" target="_blank" rel="noopener">mremy.dev@gmail.com</a>
             </p>
+            <img className="illus" src="/illustrations/privacy.webp" alt="zanark" />
           </>
         ),
         en: (
@@ -35,6 +36,7 @@ export default function Page() {
             <p>
               If you have any questions about privacy, feel free to contact me by email: <a href="mailto:mremy.dev@gmail.com" target="_blank" rel="noopener">mremy.dev@gmail.com</a>
             </p>
+            <img className="illus" src="/illustrations/privacy.webp" alt="zanark" />
           </>
         ),
       }}
