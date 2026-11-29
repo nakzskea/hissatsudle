@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Banner from "@/components/Banner";
 import { CellView, Icon } from "@/components/Cells";
-import { COLUMNS, EMOJI, GAMES, type Cell, type Hissatsu, compare, desc, fold, label, searchText, t, mask, dailyIndex, today } from "@/lib/data";
+import { COLUMNS, EMOJI, GAMES, type Cell, type Hissatsu, compare, desc, fold, label, searchText, t, mask, dailyIndex, today, shareDaily } from "@/lib/data";
 import { useData, useLang } from "@/lib/useData";
 import Confetti from "@/components/Confetti";
 
@@ -117,7 +117,7 @@ export default function Game() {
   function share() {
     if (!target) return;
     const grid = [...guesses].reverse().map((g) => compare(g, target, lang).map((c) => EMOJI[c.state]).join("")).join("\n");
-    navigator.clipboard.writeText(`I found today's HissatsuDle${mode === "endless" ? " - ∞ mode" :`${mode === "anime" ? " - anime mode" : ""}`} (Date : ${today()}) in ${guesses.length} guesses!\n${grid}`);
+    navigator.clipboard.writeText(shareDaily(lang, mode, guesses.length, grid));
     setCopied(true);
   }
 

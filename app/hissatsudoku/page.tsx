@@ -4,7 +4,7 @@ import Link from "next/link";
 import Banner from "@/components/Banner";
 import { Crit } from "@/components/Cells";
 import Confetti from "@/components/Confetti";
-import { type Grid, type Hissatsu, critTest, dailyIndex, fold, label, t, today } from "@/lib/data";
+import { type Grid, type Hissatsu, critTest, dailyIndex, fold, label, shareGrid, t, today } from "@/lib/data";
 import { useData, useLang } from "@/lib/useData";
 
 const TRIES = 10;
@@ -81,9 +81,7 @@ export default function Grille() {
 
   function share() {
     const art = [0, 3, 6].map((i) => picks.slice(i, i + 3).map((p) => (p ? "🟩" : "⬜")).join("")).join("\n");
-    navigator.clipboard.writeText(
-      `HissatsuDoku grid (${today()}) - ${filled}/9 in ${tries} guesses!\n${art}`
-    );
+    navigator.clipboard.writeText(shareGrid(lang, filled, tries, art));
     setCopied(true);
   }
 

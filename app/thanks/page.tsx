@@ -21,6 +21,9 @@ export default function Page() {
               Merci au <a href="https://zukan.inazuma.jp" target="_blank" rel="noopener">zukan officiel</a> de Level-5 pour les
               noms et les visuels des personnages.
             </p>
+            <p>
+              Merci au <a href="https://rosegriffon.fr/wiki/skill" target="_blank" rel="noopener">wiki Rose Griffon</a>, pour les descriptions des techniques.
+            </p>
             <p>Et finalement, merci à tous ceux qui ont joué et qui joueront à ce jeu !</p>
             <img className="illus" src="/illustrations/thanks.webp" alt="hurley & tori" />
           </>
@@ -40,6 +43,9 @@ export default function Page() {
             <p>
               Thanks to Level-5&apos;s <a href="https://zukan.inazuma.jp" target="_blank" rel="noopener">official zukan</a> for
               character names and artwork.
+            </p>
+            <p>
+              Thanks to the <a href="https://rosegriffon.fr/wiki/skill" target="_blank" rel="noopener">Rose Griffon wiki</a>, for the hissatsu&apos;s descriptions.
             </p>
             <p>And finally, thanks to everyone who has played this game, and to everyone who will!</p>
             <img className="illus" src="/illustrations/thanks.webp" alt="hurley & tori" />

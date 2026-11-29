@@ -32,10 +32,12 @@ npm install
 npm run dev
 ```
 
+Le site est installable sur mobile (manifest + icônes) : « Sur l'écran d'accueil » depuis Safari ou Chrome.
+
 ## Données
 
 Les JSON de `public/data/` sont la **source de vérité**. Ils ont été constitués une fois par scraping
-(wiki Inazuma Eleven FR/EN, zukan officiel) puis corrigés à la main avec comme modèle les jeux officiels ou ma mémoire. Les scripts de génération ont été retirés du dépôt.
+(wiki Inazuma Eleven [FR](https://inazuma-eleven.fandom.com/fr/wiki/Wiki_Inazuma_Eleven)/[EN](https://inazuma-eleven.fandom.com/wiki/Inazuma_Eleven_Wiki), [zukan officiel](https://zukan.inazuma.jp)) puis corrigés à la main avec comme modèle les jeux officiels, le [wiki rose griffon](https://rosegriffon.fr/wiki/skill) ou ma mémoire. Les scripts de génération ont été retirés du dépôt.
 
 | Fichier | Contenu |
 |---|---|
@@ -68,18 +70,20 @@ Le script en génère autant de chaque (~500) puis les entrelace facile / moyenn
 ## Structure
 
 ```
-app/          pages (jeu, hissatsudoku, techniques, about, privacy, thanks)
+app/          pages (jeu, hissatsudoku, techniques, about, privacy, thanks) + manifest.ts
 components/   Banner, Cells, Confetti, Footer, Page
 lib/          data.ts (types, libellés, comparaison), useData.ts (chargement, langue)
 public/data/  les JSON ci-dessus
-public/icones/ icônes et logos
+public/icones/        icônes et logos du jeu
+public/illustrations/ logos et illustrations des pages
+public/icons/         icônes d'installation (PWA)
 ```
 
 ## Crédits
 
 - Inazuma Eleven est une licence [Level-5](https://www.level5.co.jp/).
 - Données et icônes : [wiki Inazuma Eleven](https://inazuma-eleven.fandom.com/fr/wiki/Wiki_Inazuma_Eleven) (CC BY-SA),
-  [zukan officiel](https://zukan.inazuma.jp)
+  [zukan officiel](https://zukan.inazuma.jp), [wiki Rose Griffon](https://rosegriffon.fr/wiki/skill)
 - Illustrations : Hélène - [dmum-falc.fr](https://www.dmum-falc.fr).
 - Image de fond : [Wowan14](https://www.deviantart.com/wowan14) sur DeviantArt.
 - Police Fredoka et police des jeux Inazuma Eleven GO, modifiée pour être utilisée par le site.

@@ -194,3 +194,19 @@ export function critTest(h: Hissatsu, crit: string) {
   if (fam === "players") return v === "3" ? h.users >= 3 : h.users === Number(v);
   return h.exclusive === (v === "yes");
 }
+
+export const SITE = "https://hissatsudle.fr";
+
+const plural = (lang: Lang, n: number) =>
+  lang === "fr" ? `${n} essai${n > 1 ? "s" : ""}` : `${n} ${n > 1 ? "guesses" : "guess"}`;
+
+export function shareDaily(lang: Lang, mode: string, tries: number, grid: string) {
+  const m = t(lang, mode === "anime" ? "dailyAnime" : mode);
+  const line = lang === "fr" ? `Trouvé en ${plural(lang, tries)} !` : `Found in ${plural(lang, tries)}!`;
+  return `HissatsuDle ${m} — ${today()}\n${line}\n${grid}\n${SITE}`;
+}
+
+export function shareGrid(lang: Lang, filled: number, tries: number, art: string) {
+  const line = lang === "fr" ? `${filled}/9 en ${plural(lang, tries)}` : `${filled}/9 in ${plural(lang, tries)}`;
+  return `HissatsuDoku — ${today()}\n${line}\n${art}\n${SITE}`;
+}
