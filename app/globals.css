@@ -591,3 +591,11 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .score-row { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
 .score-row .help { margin: 0; }
 .score-row .grid-score { margin: 0; }
+
+/* ---------- dans l'iframe Discord ---------- */
+[data-discord] .site-footer { display: none; }
+[data-discord] .banner { padding: 0.4rem 0.75rem; }
+[data-discord] .logo img { height: 1.8rem; }
+[data-discord] main { margin: 0.6rem auto; }
+[data-discord] .panel { padding: 0.6rem 0.8rem; }
+[data-discord] body { background-attachment: scroll; }
