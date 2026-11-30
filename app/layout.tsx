@@ -4,6 +4,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import type { Viewport } from "next";
 import { SITE } from "@/lib/data";
+import Install from "@/components/Install";
 
 const title = localFont({
   src: "./fonts/astral-jitter-complet.woff2",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={title.variable}>
       <body>
+        <Install />
         {children}
         <Footer />
       </body>
