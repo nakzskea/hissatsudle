@@ -69,10 +69,24 @@ export const COLUMNS: Record<Lang, string[]> = {
   jp: ["Technique", "Type", "Element", "Trait", "Users", "Players", "2nd", "Team", "Game only", "Game", "TP"],
 };
 
+// Dans l'iframe Discord, les domaines externes doivent passer par les mappings du proxy
+const inDiscord = () => typeof window !== "undefined" && location.hostname.endsWith("discordsays.com");
+const viaProxy = (text: string) =>
+  inDiscord()
+    ? text
+        .replaceAll("https://static.wikia.nocookie.net", "/wikia")
+        .replaceAll("https://dxi4wb638ujep.cloudfront.net", "/cdn")
+        .replaceAll("https://encrypted-tbn0.gstatic.com", "/gstatic")
+    : text;
+
 export async function loadData(): Promise<Data> {
   const files = ["hissatsus.json", "zukan.json", "emblemes.json", "equipes_fr.json", "icones.json", "persos_extra.json"];
   const [list, zukan, emblems, teamsFr, icons, extra] = (await Promise.all(
-    files.map((f) => fetch(`/data/${f}`).then((r) => (r.ok ? r.json() : {})))
+    files.map((f) =>
+      fetch(`/data/${f}`)
+        .then((r) => (r.ok ? r.text() : "{}"))
+        .then((t) => JSON.parse(viaProxy(t)))
+    )
   )) as [Hissatsu[], Record<string, Char>, Record<string, string>, Record<string, TeamFr>,
     Data["icons"], Record<string, Char>];
   return { list, chars: { ...zukan, ...extra }, emblems, teamsFr, icons };
