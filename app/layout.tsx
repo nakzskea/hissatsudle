@@ -5,6 +5,9 @@ import localFont from "next/font/local";
 import type { Viewport } from "next";
 import { SITE } from "@/lib/data";
 import DiscordChrome from "@/components/DiscordChrome";
+import { Fredoka } from "next/font/google";
+
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-body" });
 
 const title = localFont({
   src: "./fonts/astral-jitter-complet.woff2",
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={title.variable}>
+    <html lang="fr" className={`${fredoka.variable} ${title.variable}`}>
       <body>
         <DiscordChrome />
         {children}

@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Titan+One&display=swap");
-
 :root {
   --sky1: #2e7fd4;
   --sky2: #6fc0f5;
@@ -22,7 +20,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font: 400 16px/1.5 Fredoka, system-ui, sans-serif;
+  font: 400 16px/1.5 var(--font-body), system-ui, sans-serif;
   background:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
     url("/background.png") center / cover no-repeat;
@@ -63,7 +61,7 @@ body {
   border-radius: 999px;
   background: linear-gradient(180deg, #e9eef7, #c3cfe2);
   color: var(--ink);
-  font: 800 0.95rem Fredoka, sans-serif;
+  font: 800 0.95rem var(--font-body), sans-serif;
   letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
@@ -82,7 +80,7 @@ body {
   border: 3px solid var(--ink);
   border-radius: 8px;
   background: #e9eef7;
-  font: 600 0.8rem Fredoka, sans-serif;
+  font: 600 0.8rem var(--font-body), sans-serif;
   cursor: pointer;
 }
 .langs button.on { background: var(--gold); }
@@ -134,14 +132,14 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
   border: 3px solid var(--ink);
   border-radius: 12px;
   background: #fff;
-  font: 500 1rem Fredoka, sans-serif;
+  font: 500 1rem var(--font-body), sans-serif;
 }
 .go, .row-btn button {
   padding: 0.7rem 1.6rem;
   border: 3px solid var(--ink);
   border-radius: 12px;
   background: linear-gradient(180deg, var(--gold), var(--gold2));
-  font: 600 1rem Fredoka, sans-serif;
+  font: 600 1rem var(--font-body), sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -172,7 +170,7 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
   border: 3px solid var(--ink);
   border-radius: 10px;
   background: #fff;
-  font: 500 0.95rem Fredoka, sans-serif;
+  font: 500 0.95rem var(--font-body), sans-serif;
   text-align: left;
   cursor: pointer;
 }
@@ -193,7 +191,7 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
   margin: 0 auto 8px;
   width: max-content; /* la grille ne s'étire pas sur toute la page */
 }
-.head { font: 600 0.66rem/1.1 Fredoka, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+.head { font: 600 0.66rem/1.1 var(--font-body), sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
 .head > div {
   display: flex;
   align-items: center;
@@ -294,7 +292,7 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
 .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 .filters input { flex: 3 1 18rem; }
 .filters select { flex: 1 1 8rem; cursor: pointer; }
-.count { font: 600 0.9rem Fredoka, sans-serif; }
+.count { font: 600 0.9rem var(--font-body), sans-serif; }
 
 .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: 0.9rem; margin-top: 1.25rem; }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -332,7 +330,7 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
   text-align: center;
 }
 .site-footer p { margin: 0 0 0.3rem; }
-.site-footer .brand { font: 600 1rem Fredoka, sans-serif; color: var(--gold); }
+.site-footer .brand { font: 600 1rem var(--font-body), sans-serif; color: var(--gold); }
 .site-footer nav { display: flex; gap: 0.6rem; justify-content: center; margin-top: 0.5rem; flex-wrap: wrap; }
 .site-footer a { color: var(--gold); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
@@ -348,9 +346,9 @@ main { max-width: 84rem; margin: 1.5rem auto; padding: 0 1rem; }
 .admin { display: grid; gap: 0.8rem; }
 .admin .card { display: grid; gap: 0.5rem; grid-template-columns: 9rem 1fr; align-items: start; padding: 0.8rem; background: var(--panel); border: 4px solid var(--ink); border-radius: 14px; }
 .admin .card img { width: 100%; border: 3px solid var(--ink); border-radius: 10px; }
-.admin h2 { margin: 0 0 0.2rem; font: 600 1.05rem Fredoka, sans-serif; }
+.admin h2 { margin: 0 0 0.2rem; font: 600 1.05rem var(--font-body), sans-serif; }
 .admin .en { margin: 0 0 0.4rem; font-size: 0.85rem; font-style: italic; color: #4a5b7d; }
-.admin textarea { width: 100%; min-height: 4.5rem; padding: 0.5rem 0.7rem; border: 3px solid var(--ink); border-radius: 10px; font: 400 0.95rem Fredoka, sans-serif; resize: vertical; }
+.admin textarea { width: 100%; min-height: 4.5rem; padding: 0.5rem 0.7rem; border: 3px solid var(--ink); border-radius: 10px; font: 400 0.95rem var(--font-body), sans-serif; resize: vertical; }
 
 .cell .txt, .cell .big, .cell span { font-family: var(--font-title), sans-serif; font-weight: 400; font-size: 1.5rem; }
 .cell .txt { font-size: 1.4rem; }
@@ -566,13 +564,13 @@ body { padding-bottom: env(safe-area-inset-bottom); }
   margin-right: 0.6rem;
   border: 3px solid var(--ink); border-radius: 50%;
   background: linear-gradient(180deg, var(--gold), var(--gold2));
-  font: 700 1.05rem/1 Fredoka, sans-serif; color: var(--ink);
+  font: 700 1.05rem/1 var(--font-body), sans-serif; color: var(--ink);
   cursor: pointer; box-shadow: 0 3px 0 #8a5b00;
 }
 .help:active { transform: translateY(3px); box-shadow: none; }
 
 .help-box { max-height: 78vh; overflow-y: auto; text-align: left; }
-.help-box, .help-box p, .help-box li { font: 400 0.95rem/1.6 Fredoka, sans-serif; }
+.help-box, .help-box p, .help-box li { font: 400 0.95rem/1.6 var(--font-body), sans-serif; }
 .help-box p { margin: 0 0 0.9rem; }
 .help-box h2 { margin: 0 0 1rem; font: 400 2rem/1 var(--font-title), sans-serif; text-align: center; }
 .help-box a { color: #1b5fb8; }
@@ -592,9 +590,12 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .score-row .help { margin: 0; }
 .score-row .grid-score { margin: 0; }
 
-/* ---------- dans l'iframe Discord ---------- */
-[data-discord] .site-footer { display: none; }
-[data-discord] .banner { padding: 0.4rem 0.75rem; }
+/* ---------- dans l'iframe Discord : Daily seul, interface réduite ---------- */
+[data-discord] .site-footer,
+[data-discord] .modes,
+[data-discord] .links,
+[data-discord] .burger { display: none; }
+[data-discord] .banner { justify-content: center; padding: 0.4rem 0.75rem; }
 [data-discord] .logo img { height: 1.8rem; }
 [data-discord] main { margin: 0.6rem auto; }
 [data-discord] .panel { padding: 0.6rem 0.8rem; }
