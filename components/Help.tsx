@@ -106,9 +106,6 @@ const TXT = {
           character would be a user of almost every technique.
         </p>
         <p>
-          <b>Exclusive</b> qualifies an hissatsu that was only shown in the video games. 
-        </p>
-        <p>
           <b>The data</b> was compiled by hand from the Inazuma Eleven wiki, Level-5&apos;s official zukan
           and the Rose Griffon wiki, then corrected entry by entry. Mistakes are bound to remain: email me
           at <a href="mailto:mremy.dev@gmail.com">mremy.dev@gmail.com</a> if you spot one.
