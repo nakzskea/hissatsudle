@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDiscord, inDiscord, type Player } from "@/lib/useDiscord";
 
 type Row = Player & { tries: number; done: boolean; grid?: string };
@@ -13,6 +13,7 @@ export default function Players({ tries, done, grid }: { tries: number; done: bo
   const { session, error } = useDiscord();
   const [rows, setRows] = useState<Row[]>([]);
   const room = session?.room;
+  const channel = session?.channel;
   const id = session?.me.id;
   const name = session?.me.name;
   const avatar = session?.me.avatar ?? null;
@@ -44,6 +45,18 @@ export default function Players({ tries, done, grid }: { tries: number; done: bo
     tick();
     return () => clearTimeout(timer);
   }, [room]);
+
+  // annoncer la victoire dans le salon, une seule fois
+  const sent = useRef(false);
+  useEffect(() => {
+    if (!done || sent.current || !room || !id || !channel) return;
+    sent.current = true;
+    fetch("/.proxy/api/announce", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ room, channel, id, name, tries, grid: gridText }),
+    }).catch(() => {});
+  }, [done, room, id, channel]);
 
   if (error) return <p className="players-msg">⚠️ {error}</p>;
   if (!session) return inDiscord() ? <p className="players-msg">connexion…</p> : null;

@@ -5,7 +5,7 @@ import { DiscordSDK } from "@discord/embedded-app-sdk";
 const CLIENT_ID = process.env.NEXT_PUBLIC_DISCORD_CLIENT_ID!;
 
 export type Player = { id: string; name: string; avatar: string | null };
-export type Session = { me: Player; room: string; players: Player[] };
+export type Session = { me: Player; room: string; channel: string | null; players: Player[] };
 
 export const inDiscord = () =>
   typeof window !== "undefined" && location.hostname.endsWith("discordsays.com");
@@ -47,7 +47,7 @@ export function useDiscord() {
       const me = toPlayer(auth.user as Raw);
 
       const apply = (d: { participants: Raw[] }) =>
-        setSession({ me, room: sdk.instanceId, players: d.participants.map(toPlayer) });
+        setSession({ me, room: sdk.instanceId, channel: sdk.channelId, players: d.participants.map(toPlayer) });
 
       // une première fois à la demande, puis à chaque entrée ou sortie
       apply(await sdk.commands.getInstanceConnectedParticipants());
