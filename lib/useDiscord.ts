@@ -19,6 +19,7 @@ const toPlayer = (u: Raw): Player => ({
 
 export function useDiscord() {
   const [session, setSession] = useState<Session | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!inDiscord()) return;
@@ -52,10 +53,10 @@ export function useDiscord() {
       apply(await sdk.commands.getInstanceConnectedParticipants());
       sdk.subscribe("ACTIVITY_INSTANCE_PARTICIPANTS_UPDATE", apply);
       stop = () => sdk.unsubscribe("ACTIVITY_INSTANCE_PARTICIPANTS_UPDATE", apply);
-    })().catch((e) => console.error("discord", e));
+    })().catch((e) => setError(String(e?.message ?? e)));
 
     return () => stop?.();
   }, []);
 
-  return session;
+  return { session, error };
 }
