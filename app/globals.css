@@ -590,6 +590,24 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .score-row .help { margin: 0; }
 .score-row .grid-score { margin: 0; }
 
+.install {
+  position: fixed; z-index: 40;
+  left: 0.75rem; right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--panel); border: 4px solid var(--ink); border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+}
+.install p { margin: 0; flex: 1; font-size: 0.85rem; line-height: 1.35; }
+.install .go { padding: 0.45rem 0.9rem; font-size: 0.8rem; flex: 0 0 auto; }
+.install-x {
+  width: 1.8rem; height: 1.8rem; flex: 0 0 auto;
+  border: none; background: none; color: var(--ink);
+  font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+@media (min-width: 761px) { .install { display: none; } }
+
 /* ---------- dans l'iframe Discord : Daily seul, interface réduite ---------- */
 [data-discord] .site-footer,
 [data-discord] .modes,

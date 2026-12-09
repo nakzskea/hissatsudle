@@ -57,6 +57,9 @@ const TXT = {
           sinon presque tous les personnages seraient utilisateurs de presque toutes les techniques.
         </p>
         <p>
+          <b>Exclusif</b> qualifie une technique qui n&apos;est apparue que dans les jeux vidéos.  
+        </p>
+        <p>
           <b>Les données</b> ont été compilées à la main à partir du wiki Inazuma Eleven, du zukan
           officiel de Level-5 et du wiki Rose Griffon, puis corrigées une par une. Il reste forcément des
           erreurs : écris-moi à <a href="mailto:mremy.dev@gmail.com">mremy.dev@gmail.com</a> si tu en

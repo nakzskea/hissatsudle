@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import type { Viewport } from "next";
 import { SITE } from "@/lib/data";
 import DiscordChrome from "@/components/DiscordChrome";
+import Install from "@/components/Install";
 import { Fredoka } from "next/font/google";
 
 const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-body" });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${fredoka.variable} ${title.variable}`}>
       <body>
         <DiscordChrome />
+        <Install />
         {children}
         <Footer />
       </body>
