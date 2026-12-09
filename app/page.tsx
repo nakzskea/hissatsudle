@@ -315,7 +315,7 @@ export default function Game() {
             );
           })}
         </div>
-        <Players />
+        <Players tries={guesses.length} done={done} />
       </main>
     </>
   );
