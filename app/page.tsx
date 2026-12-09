@@ -7,6 +7,7 @@ import { COLUMNS, EMOJI, GAMES, type Cell, type Hissatsu, compare, desc, fold, l
 import { useData, useLang } from "@/lib/useData";
 import Confetti from "@/components/Confetti";
 import Help from "@/components/Help";
+import Players from "@/components/Players";
 
 const REVEAL_AFTER = 5; // révéler une catégorie au hasard
 const DESC_AFTER = 7; // dévoiler la description
@@ -314,6 +315,7 @@ export default function Game() {
             );
           })}
         </div>
+        <Players />
       </main>
     </>
   );

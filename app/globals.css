@@ -618,3 +618,5 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 [data-discord] main { margin: 0.6rem auto; }
 [data-discord] .panel { padding: 0.6rem 0.8rem; }
 [data-discord] body { background-attachment: scroll; }
+
+.players { text-align: center; font-size: 0.8rem; opacity: 0.85; margin: 0.6rem 0 0; }
