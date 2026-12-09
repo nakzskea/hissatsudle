@@ -129,6 +129,7 @@ export default function Game() {
   return (
     <>
       {done && <Confetti />}    
+      <div className="cover"><img src="/title/hissatsudle.webp" alt="HissatsuDle" /></div>
       <Banner
         title={<img src="/title/hissatsudle.webp" alt="HissatsuDle" />}
         lang={lang}
@@ -315,7 +316,11 @@ export default function Game() {
             );
           })}
         </div>
-        <Players tries={guesses.length} done={done} />
+        <Players
+          tries={guesses.length}
+          done={done}
+          grid={[...rows].reverse().map((r) => r.map((c) => c.state[0]).join(""))}
+        />
       </main>
     </>
   );

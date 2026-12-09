@@ -28,7 +28,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const { room, id, name, avatar, tries, done } = await req.json();
+  const { room, id, name, avatar, tries, done, grid } = await req.json();
   if (typeof room !== "string" || typeof id !== "string" || !room || !id)
     return new Response("bad request", { status: 400 });
 
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     avatar: avatar ? String(avatar).slice(0, 64) : null,
     tries: Math.min(Number(tries) || 0, 999),
     done: !!done,
+    grid: String(grid ?? "").slice(0, 600),
   });
 
   // un champ par joueur : deux joueurs qui écrivent en même temps ne s'écrasent pas
